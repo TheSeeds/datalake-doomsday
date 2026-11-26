@@ -35,6 +35,8 @@ diário e perder a função.
 | [013](#adr-013) | Ingestão não pergunta ao storage se o objeto existe | aceita |
 | [014](#adr-014) | Chat como interface principal: conversar com os próprios dados | aceita |
 | [015](#adr-015) | vLLM é o único runtime de LLM; Ollama desabilitado | aceita |
+| [016](#adr-016) | A tela é um cliente via MCP, nunca dona do host | aceita |
+| [017](#adr-017) | O conceito tem um ambiente de execução (v1.0.0) | aceita |
 
 ---
 
@@ -616,3 +618,62 @@ com as mesmas sessões: uma peça a menos para divergir.
 
 O chat consulta o OLTP direto. Com acervo grande isso deixa de servir — o export
 Parquet (5.2) continua no plano por isso.
+
+---
+
+## ADR-017 — O conceito tem um ambiente de execução
+
+**Data:** 2026-11-26 · **Status:** aceito · **Companheiro:** ADR-008
+
+### Contexto
+
+O ADR-008 dividiu o projeto em dois repositórios: `datalake-doomsday` (conceito)
+e `datalake-doomsday-env` (ambiente instalável). Desde então o ambiente saiu do
+papel e virou execução: as **Ondas 0–7 estão concluídas** e o projeto chegou a uma
+primeira versão estável, **v1.0.0**.
+
+Ao mesmo tempo, este repositório ainda era lido como "proposta" — o próprio
+`arquitetura-v2.md` abria com *"Nada foi construído ainda"*, e o README descrevia
+o modelo antigo de 3 VMs como o ambiente atual. A distância entre o conceito e a
+realidade executável precisava ser explicitada.
+
+### Decisão
+
+O modelo conceitual deste repositório **tem um ambiente de execução real**,
+instalável, testável e versionado, que vive em `datalake-doomsday-env`.
+
+- `datalake-doomsday` descreve o **alvo** (arquitetura v2) e as **decisões** (ADRs).
+- `datalake-doomsday-env` entrega o **presente**: código, charts, bundle offline,
+  `verify.sh` — tudo com versão e prova executável.
+- O **estado** (onda por onda, com o comando que prova) mora **só** no plano do
+  ambiente; aqui fica o ponteiro, nunca a cópia (mantém o espírito do ADR-008).
+
+Instalação por dois caminhos no **mesmo** `install.sh`: `--fonte online`
+(máquina com internet) e `--fonte offline` (bundle, sem internet). O offline foi
+**homologado** numa VM Ubuntu 24.04 sem rede (12/12, 2026-11-25).
+
+**Escopo do v1.0.0:** núcleo `lakecore`, ingestão ponta a ponta, catálogo
+idempotente por `sha256`, backup provado (restore drill), chat via MCP read-only,
+instalador unificado offline+online. **Fora** do v1: busca semântica, módulos
+`extract`/`maps`, 3+ nós para `rf=3`.
+
+### Alternativa rejeitada
+
+**Manter este repositório como "proposta"** — ou seja, continuar escrevendo
+arquitetura sem um apontamento claro de que ela já tem execução. Isso deixaria o
+leitor com a falsa impressão de que o projeto não passa de desenho, e faria o
+`arquitetura-v2.md` mentir por omissão ("nada foi construído").
+
+### Consequências
+
+- **Leitura correta do repo:** quem chegar aqui entende que há um sistema real,
+  instalável, em `datalake-doomsday-env`, e encontra o caminho para ele.
+- **`arquitetura-v2.md` corrigido:** passa a abrir com o estado real e o ponteiro
+  para a execução, mantendo o papel de "alvo".
+- **Duas versões do "feito":** o conceito não acumula lista de *features
+  prontas*; isso permanece no plano do ambiente, onde é provado por comando.
+- **Próximo passo natural:** alinhar as referências cruzadas e o README do env já
+  fazem isso; o ponto aberto do v1.0.0 é a **homologação do caminho online** em
+  máquina limpa com rede (ver `docs/release.md` do env).
+
+---

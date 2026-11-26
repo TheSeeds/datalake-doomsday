@@ -1,15 +1,21 @@
 # Arquitetura v2 — datalake-doomsday
 
-> **Status:** proposta de arquitetura final. Nada foi construído ainda.
-> **Última revisão:** 2026-11-18.
+> **Status:** arquitetura do projeto **lançado e público (v1.0.0, 2026-11-26)**.
+> Este documento descreve o **alvo** — o modelo de distribuição que o ambiente
+> implementa —, não um histórico de intenções.
+> **Última revisão:** 2026-11-18 (alvo) / 2026-11-26 (estado real alinhado).
 >
 > **Execução:** o andamento por onda, com o que já está pronto, fica em
 > [`datalake-doomsday-env › docs/plano-atividades.md`](https://github.com/TheSeeds/datalake-doomsday-env/blob/main/docs/plano-atividades.md).
 > Este documento descreve o **alvo**, não o estado. Onde os dois divergem,
-> o plano tem razão.
+> o plano tem razão — e o **presente** está no README do
+> [`datalake-doomsday-env`](https://github.com/TheSeeds/datalake-doomsday-env).
+> **Estado real:** as Ondas 0–7 estão concluídas. O lake instala por dois caminhos
+> (`--fonte online` e `--fonte offline`) num mesmo `install.sh`; o offline foi
+> **homologado** (VM Ubuntu 24.04 sem rede, 12/12, 2026-11-25). Ver ADR-017.
 > **Substitui:** o modelo de 3 VMs com Vagrant+libvirt descrito em
 > `arquitetura.md`, `mvp.md`, `iac.md`, `infraestrutura-local.md` e `planodeiac.md`.
-> Esses documentos permanecem como registro histórico até a migração ser validada.
+> Esses documentos permanecem como registro histórico (migração concluída).
 >
 > **Referência de produto:** [Project NOMAD](https://www.projectnomad.us/) (Apache 2.0).
 > Copiamos o *modelo de distribuição* (engine pequeno + registro de módulos +

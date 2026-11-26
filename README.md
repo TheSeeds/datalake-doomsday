@@ -1,29 +1,30 @@
 # datalake-doomsday
 
-## Status do ambiente
+Data lake resiliente, de baixo custo e modular, para preservar e organizar tudo
+que puder ser capturado em ambientes com infraestrutura mínima — e que **instala
+sem internet**, em hardware de 16–32 GB de RAM, crescendo por adição de nó.
 
-Este repositório representa um ambiente de validação local, protótipo e laboratório de arquitetura.
+> **Status: projeto lançado e público (v1.0.0, 2026-11-26).** Este repositório é o
+> **conceito**; o ambiente de execução vive em `datalake-doomsday-env`. Veja
+> ["Dois repositórios, um projeto"](#dois-repositórios-um-projeto).
 
-Ele não é um ambiente de produção.
-
-Todos os serviços, VMs, parâmetros e fluxos aqui documentados devem ser entendidos como:
-
-- ambiente de teste
-- ambiente de validação de MVP
-- ambiente controlado para desenvolvimento e experimentação
-- infraestrutura local sem compromisso de disponibilidade, operação crítica ou segurança de produção
+---
 
 ## Visão geral
 
-O projeto datalake-doomsday é uma proposta de data lake resiliente, de baixo custo e modular, pensado para preservar e organizar tudo que puder ser capturado em ambientes com infraestrutura mínima, pouca sofisticação operacional e necessidade de continuidade.
+O datalake-doomsday é uma proposta de data lake resiliente, de baixo custo e
+modular, pensado para preservar e organizar tudo que puder ser capturado em
+ambientes com infraestrutura mínima, pouca sofisticação operacional e
+necessidade de continuidade.
 
-A ideia central é construir uma base de memória digital que possa sobreviver a limitações técnicas, falhas locais e restrições de recursos, mantendo o valor do dado mesmo quando a infraestrutura é simples ou degradada.
+A ideia central é construir uma **base de memória digital** que sobreviva a
+limitações técnicas, falhas locais e restrições de recursos — mantendo o valor
+do dado mesmo quando a infraestrutura é simples ou degradada.
 
 ## Compromisso de software livre
 
-Este projeto é 100% software livre e open source em sua essência.
-
-Todos os componentes, módulos, scripts, documentação e padrões de desenvolvimento devem priorizar:
+Projeto **100% software livre e open source**. Todos os componentes, módulos,
+scripts, documentação e padrões de desenvolvimento priorizam:
 
 - código aberto
 - transparência
@@ -31,29 +32,7 @@ Todos os componentes, módulos, scripts, documentação e padrões de desenvolvi
 - ausência de lock-in de fornecedor
 - compatibilidade com infraestrutura livre e acessível
 
-O objetivo é manter o ecossistema sustentável, auditável e reutilizável por qualquer pessoa que queira prototipar, adaptar ou evoluir a ideia.
-
-## Objetivo
-
-O projeto busca criar uma estrutura para:
-
-- coletar dados heterogêneos
-- preservar o dado bruto
-- catalogar metadados e contexto
-- separar armazenamento, consulta e análise
-- permitir crescimento gradual sem depender de um cluster pesado desde o início
-- servir como base de conhecimento para análise e IA
-
-## Filosofia
-
-A filosofia do projeto é simples:
-
-- preservar o máximo possível
-- processar somente quando houver necessidade
-- separar o que é dado bruto do que é dado útil
-- manter metadados ricos e rastreáveis
-- utilizar infraestruturas leves e acessíveis
-- evoluir por camadas, não por complexidade prematura
+Licença **Apache 2.0**. Ver [`LICENSE`](LICENSE).
 
 ## O que o projeto deve permitir
 
@@ -68,188 +47,108 @@ O sistema deve ser capaz de receber e organizar:
 
 ## O que o projeto não é
 
-Este projeto não é:
-
-- um cluster Hadoop completo desde o começo
-- uma solução de alto custo e alta complexidade
-- um banco de dados rígido com schema obrigatório
-- um sistema que depende de grande infraestrutura para funcionar
-
-## Visão técnica
-
-Em termos técnicos, o datalake-doomsday deve seguir uma arquitetura modular com:
-
-- camada de ingestão
-- camada de armazenamento bruto
-- camada de metadados e catalogação
-- camada de consulta leve
-- camada de dashboards e visualização
-- camada de IA e busca contextualizada
-
-A ideia é que o projeto cresça em camadas, mantendo resiliência e custo sob controle.
+Não é um cluster Hadoop completo, nem uma solução de alto custo e alta
+complexidade, nem um banco de dados rígido com schema obrigatório, nem um sistema
+que depende de grande infraestrutura para funcionar.
 
 ## Declaração resumida
 
-O datalake-doomsday é um data lake de baixo custo, resiliente e modular para preservar e organizar dados heterogêneos em infraestruturas mínimas, com foco em armazenamento bruto, catalogação, consulta e uso como base de conhecimento para análise e IA.
+Um data lake de baixo custo, resiliente e modular para preservar e organizar
+dados heterogêneos em infraestruturas mínimas — armazenamento bruto idempotente
+por `sha256`, catalogação com proveniência obrigatória, conversa com os próprios
+dados e uso como base de conhecimento para análise e IA.
 
-## Estrutura do repositório
+---
 
-- docs/: documentação interna do projeto
-- src/: código e módulos principais
-- infra/: infraestrutura e provisionamento
-- sandbox/: ambiente isolado para prototipagem
-- examples/: exemplos e experimentos
-- .github/workflows/: validações automáticas do laboratório e da infraestrutura
+## Dois repositórios, um projeto
 
-## Validação automatizada do laboratório
+O datalake-doomsday é dividido em **dois repositórios** (ADR-008), com finalidades
+distintas, de propósito:
 
-O projeto inclui uma pipeline no GitHub Actions para validar a integridade do ambiente local de teste.
+| repositório | contém | mudanças quando |
+|---|---|---|
+| **`datalake-doomsday`** (este) | visão, arquitetura, decisões (ADR), compromisso de licença | o desenho muda |
+| **[`datalake-doomsday-env`](https://github.com/TheSeeds/datalake-doomsday-env)** | charts, código `lakecore`, scripts, bundle, plano executável | o código muda, e precisa de tag/digest/release |
 
-A validação automatizada cobre:
+Este repositório guarda o **conceito**: `docs/arquitetura-v2.md` (o alvo) e
+`docs/decisoes.md` (os ADRs). O **ambiente de execução** real — instalável,
+testável, versionado — vive no `datalake-doomsday-env`.
 
-- sintaxe do Vagrantfile
-- sintaxe dos scripts bash de provisionamento
-- validação dos arquivos Docker Compose
-- consistência dos arquivos essenciais do laboratório
-- checagem simples de guardrails e postura do projeto
+> **Ponteiro, não cópia.** O `docs/plano-atividades.md` daqui é um link para o
+> plano no repo do ambiente. Dois arquivos idênticos divergem na primeira edição;
+> um ponteiro não.
 
-O workflow principal está em [.github/workflows/ci.yml](.github/workflows/ci.yml).
+### Como se relacionam (grafia técnica)
 
-## Estado validado do laboratório
-
-A arquitetura que foi validada e ficou estável no laboratório local foi a seguinte:
-
-- VM-01: dados e catálogo
-  - MinIO para armazenamento bruto
-  - PostgreSQL para metadados
-
-- VM-02: aplicativo e consulta
-  - serviço Python de consulta
-  - endpoint HTTP para receber a pergunta
-  - integração com a IA local
-
-- VM-03: sandbox de IA local
-  - serviço mínimo compatível com OpenAI
-  - endpoint /v1/models e /v1/chat/completions
-  - fallback local em Python para manter um fluxo estável e reproduzível
-
-Essa foi a linha de base que realmente funcionou em ambiente local, após ajustes de compatibilidade e de runtime.
-
-## Fluxo operacional do laboratório
-
-Este ambiente foi pensado para subir e destruir com comandos simples, sem depender de dezenas de etapas manuais.
-
-### Subir tudo
-
-```bash
-make up
+```
+[datalake-doomsday]  conceito →  arquitetura-v2 + ADRs
+        │
+        │  decisão vira chart/código (ADR-001..016)
+        ▼
+[datalake-doomsday-env]  execução →  lakecore + charts + bundle offline + verify.sh
 ```
 
-Este comando:
+O **estado real** do que já está construído (onda por onda, com a prova executável)
+não se registra aqui — está no
+[`plano-atividades.md` do env](https://github.com/TheSeeds/datalake-doomsday-env/blob/main/docs/plano-atividades.md).
+Os ADRs registram **decisão** (com a alternativa rejeitada); o plano registra
+**andamento** (com o comando que prova). Misturar os dois faz um ADR virar diário.
 
-1. sobe as VMs com Vagrant + libvirt
-2. provisiona o ambiente base sem depender de NFS do host
-3. inicia o stack da VM-01 com MinIO e PostgreSQL
-4. inicia o stack da VM-02 com app/query e DuckDB
-5. inicia o sandbox da VM-03 em modo ai-jail
+---
 
-A opção `VAGRANT_DISABLE_NFS=1` foi usada para evitar o prompt de sudo do host ao limpar exports NFS do Vagrant, que quebrava a automatização do laboratório local.
+## Estado atual do projeto
 
-A VM-03 foi configurada como uma API mínima compatível com OpenAI, em vez de manter uma stack pesada de vLLM em produção local. O objetivo foi validar o fluxo real da cadeia local com uma arquitetura pequena, legível e estável.
+Projeto **lançado e público** na **v1.0.0** (2026-11-26), após as **Ondas 0–7**
+concluídas. O lake está **instalável por dois caminhos** no mesmo `install.sh`:
 
-O endpoint funcional do laboratório é:
+| caminho | quem usa | fonte |
+|---|---|---|
+| `--fonte online` | máquina com internet | microk8s do store + imagens GHCR + registries públicos |
+| `--fonte offline` | máquina **sem** internet | bundle (snaps + imagens + charts, verificados por checksum) |
 
-```text
-http://192.168.56.12:8000/v1
-```
+- **Offline homologado**: `install.sh && verify.sh` verdes (12/12) numa VM Ubuntu
+  24.04 sem rede (2026-11-25).
+- **Online**: mesmo fluxo, sem a etapa do bundle (primeira homologação em andamento).
+- Migração do catálogo agora roda no próprio install (P1 da Onda 7 corrigido).
 
-Esse endpoint expõe um modelo de consulta mínimo e responde em formato compatível com chamadas do tipo chat completion.
+Detalhes e comandos: [ambiente (README)](https://github.com/TheSeeds/datalake-doomsday-env),
+[release](https://github.com/TheSeeds/datalake-doomsday-env/blob/main/docs/release.md).
 
-### Validar infraestrutura
+O que isso significa concretamente hoje:
 
-```bash
-make ci
-```
+- um arquivo entra, o objeto vai para o **Garage** e a linha aparece no **catálogo**,
+  idempotente por `sha256`;
+- o `raw/` é imutável; `derived/` é regenerável; `backup/` tem retenção definida;
+- backup **provado** (restore drill compara contagem + md5 — não só "o job rodou");
+- você **conversa com seus dados** via MCP, com SQL read-only e quatro camadas de
+  defesa contra escrita.
 
-Este comando executa a validação simples da estrutura do laboratório.
+O **futuro** (fora do v1, sem promessa de data) está registrado nos ADRs e no plano:
+busca semântica sobre GPU, mais módulos (`extract`, `maps`), 3+ nós para `rf=3`.
 
-### Verificar status
+---
 
-```bash
-make status
-```
+## Estrutura deste repositório (conceito)
 
-### Pausar tudo
+- `docs/` — arquitetura, decisões, guardrails, escopo
+- `src/`, `infra/`, `sandbox/`, `examples/` — registros históricos do laboratório
+  original (3 VMs), substituídos pela arquitetura v2
+- `.github/workflows/` — validações automáticas
 
-```bash
-make down
-```
+> **Nota histórica:** os arquivos que descrevem o modelo **antigo** de 3 VMs
+> (Vagrant + MinIO + vLLM) permanecem como registro — a migração para a
+> arquitetura v2 (microk8s + Garage + um único instalador) está **concluída**.
+> A fonte de verdade é a [arquitetura v2](docs/arquitetura-v2.md) e o
+> [plano do env](https://github.com/TheSeeds/datalake-doomsday-env/blob/main/docs/plano-atividades.md).
 
-### Destruir tudo
-
-```bash
-make destroy
-```
-
-### Entrar em uma VM específica
-
-```bash
-make ssh-vm-01
-make ssh-vm-02
-make ssh-vm-03
-```
-
-## Como testar localmente
-
-No repositório, você pode usar os comandos do Makefile ou executar a validação manual:
-
-```bash
-cd /home/cflb/Projetos/TheSeed/datalake-doomsday
-ruby -c tests/vms/Vagrantfile
-bash -n infra/provision/install-docker.sh
-bash -n infra/provision/bootstrap-vm.sh
-docker compose -f infra/docker/vm-01/docker-compose.yml config >/dev/null
-docker compose -f infra/docker/vm-02/docker-compose.yml config >/dev/null
-docker compose -f infra/docker/vm-03/docker-compose.yml config >/dev/null
-```
-
-## Testes de unidade
-
-O query-service e o fallback vLLM têm testes de unidade com pytest
-(em `tests/unit/`). Para executar apenas os testes:
-
-```bash
-make test
-```
-
-Para validar todo o laboratório (sintaxe + compose + testes), use:
-
-```bash
-make ci
-```
-
-As credenciais de laboratório de MinIO/PostgreSQL vivem em variáveis de
-ambiente (defaults documentados em `infra/docker/vm-01/README.md`), fora
-do código-fonte.
-
-## Como funciona a pipeline
-
-A pipeline segue uma lógica simples:
-
-1. valida a estrutura do laboratório
-2. valida sintaxe e composição do código de infra
-3. garante que os arquivos essenciais existam
-4. confirma que o projeto mantém o modelo de laboratório local
-5. em execução manual em runner self-hosted, também sobe a VM-01 e valida o Docker dentro dela
-
-Este modelo mantém o ambiente seguro, rápido e útil para evolução controlada do projeto, sem transformar o GitHub Actions em um ambiente de produção.
+---
 
 ## Política de operação
 
-- o ambiente é local e de teste
-- o objetivo é acelerar validação, não operar produção
-- qualquer destruição deve ser intencional e explícita
-- os comandos de provisionamento e destruição devem ser reproduzíveis e simples
-- não versionar segredos, tokens, chaves privadas, certificados nem dados sensíveis reais
-- manter valores de laboratório em placeholders ou em variáveis de ambiente locais fora do repositório
-- usar apenas redes e endpoints de laboratório em ambiente controlado
+- o conceito evolui quando o pensamento evolui; o ambiente evolui quando o código
+  evolui (e recebe tag/digest/release);
+- não versionar segredos, tokens, chaves privadas, certificados nem dados
+  sensíveis reais;
+- manter valores de laboratório em placeholders ou variáveis de ambiente fora do
+  repositório;
+- usar apenas redes e endpoints de laboratório em ambiente controlado.
