@@ -37,6 +37,8 @@ diário e perder a função.
 | [015](#adr-015) | vLLM é o único runtime de LLM; Ollama desabilitado | aceita |
 | [016](#adr-016) | A tela é um cliente via MCP, nunca dona do host | aceita |
 | [017](#adr-017) | O conceito tem um ambiente de execução (v1.0.0) | aceita |
+| [018](#adr-018) | Disco externo USB como nó de armazenamento: padrões e caso de uso real | proposta |
+| [019](#adr-019) | Bucket "internet": snapshot de web como Markdown + imagens comprimidas | aceita |
 
 ---
 
