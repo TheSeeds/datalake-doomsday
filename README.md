@@ -7,6 +7,10 @@ sem internet**, em hardware de 16–32 GB de RAM, crescendo por adição de nó.
 > **Status: projeto lançado e público (v1.0.0, 2026-11-26).** Este repositório é o
 > **conceito**; o ambiente de execução vive em `datalake-doomsday-env`. Veja
 > ["Dois repositórios, um projeto"](#dois-repositórios-um-projeto).
+>
+> **Quer apoiar?** O projeto busca infraestrutura física de homologação (16 GB,
+> `rf=3`) de forma transparente — veja [`seja-um-apoiador/`](seja-um-apoiador/README.md)
+> e a visão em [`docs/financiamento.md`](docs/financiamento.md).
 
 ---
 
@@ -131,6 +135,8 @@ busca semântica sobre GPU, mais módulos (`extract`, `maps`), 3+ nós para `rf=
 ## Estrutura deste repositório (conceito)
 
 - `docs/` — arquitetura, decisões, guardrails, escopo
+- `seja-um-apoiador/` — como apoiar, metas e livro-caixa público
+  ([`docs/financiamento.md`](docs/financiamento.md) define a visão e as regras)
 - `src/`, `infra/`, `sandbox/`, `examples/` — registros históricos do laboratório
   original (3 VMs), substituídos pela arquitetura v2
 - `.github/workflows/` — validações automáticas
