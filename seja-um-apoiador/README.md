@@ -13,6 +13,7 @@
 > É isso que este programa financia.
 
 **Visão completa e regras:** [`docs/financiamento.md`](../docs/financiamento.md) ·
+**Hardware desejável e cotações:** [`docs/hardware-desejavel.md`](../docs/hardware-desejavel.md) ·
 **ADR:** [`docs/adr-021-financiamento-aberto-e-transparencia.md`](../docs/adr-021-financiamento-aberto-e-transparencia.md)
 
 ---
@@ -21,11 +22,15 @@
 
 | | |
 |---|---|
-| **Meta** | **R$ 1.500** |
+| **Meta** | **R$ 1.650** |
 | **Arrecadado (2026-12-28)** | **R$ 0** |
-| **Falta** | R$ 1.500 |
-| **O que compra** | 1 mini PC usado de 6ª/7ª geração (i5, SSD ≥ 240 GB, Gigabit) + 1 pente de 8 GB DDR4 para chegar a 16 GB |
+| **Falta** | R$ 1.650 |
+| **O que compra** | 1 mini PC usado de 6ª/7ª geração (i5 8 GB, SSD 240 GB, Gigabit) + 1 pente de 8 GB DDR4 SO-DIMM para chegar a 16 GB |
 | **O que destrava** | Primeiro nó físico sempre-ligado: mede consumo real (Watts), roda `install.sh`/`verify.sh`, exercita backup e restore |
+
+> **O hardware financiado é o alvo; a máquina local é só base de referência.**
+> Se o host de desenvolvimento sumir, o lake instalado no hardware comprado
+> continua funcionando. Modelos, preços e links: [`docs/hardware-desejavel.md`](../docs/hardware-desejavel.md).
 
 > Esta página é atualizada a cada aporte, com recibo no livro-caixa abaixo.
 > **Os canais de pagamento (fiscal host) estão em definição em janeiro/2027**
@@ -46,9 +51,9 @@ aposentando em 2026 por não rodar Windows 11 oficialmente.
 
 **Requisitos mínimos:**
 
-- x86_64, **Ethernet Gigabit** (Wi-Fi não basta para nó)
-- **16 GB de RAM** ou 1 slot livre para chegar lá (DDR4)
-- SSD de **≥ 120 GB** incluso (equipamento sem disco só é aceito se houver SSD compatível à venda no mesmo lote)
+- x86_64, **Core i5 de 6ª geração ou superior**, **Ethernet Gigabit** (Wi-Fi não basta para nó)
+- **16 GB de RAM** ou 1 slot livre para chegar lá (DDR4 — SO-DIMM nos Mini/Micro/Tiny, DIMM nos SFF)
+- SSD de **≥ 240 GB** incluso (equipamento sem disco só é aceito se houver SSD compatível no mesmo lote)
 - **fonte de alimentação inclusa**, equipamento ligando e sem defeito conhecido
 - compatível com **Ubuntu Server 24.04 LTS** (nosso Tier 1 de homologação)
 
@@ -72,8 +77,8 @@ temos entidade brasileira que permita isso hoje.
 | **Café** | R$ 10–25/mês | energia de um nó por alguns dias |
 | **Luz de um nó** | R$ 25/mês | energia de 1 nó 24/7 |
 | **Meia máquina** | R$ 750 | metade de um nó 16 GB |
-| **Um nó** | R$ 1.500 | o Nó 01 inteiro |
-| **Cluster `rf=3`** | R$ 4.800 | 3 nós 16 GB + switch + proteção elétrica |
+| **Um nó** | R$ 1.650 | o Nó 01 inteiro (mini PC 8 GB + pente 8 GB SO-DIMM → 16 GB) |
+| **Cluster `rf=3`** | R$ 5.200 | 3 nós 16 GB + switch Gigabit + cabos + proteção elétrica |
 | **Empresa apoiadora** | R$ 500–3.000/ano | cota simbólica; menção pública opcional |
 
 **Nenhuma contrapartida compra licença, exclusividade ou prioridade de
@@ -87,9 +92,9 @@ relatório mensal de uso e gastos, convite para a demo e crédito público.
 | Marco | Meta | O que destrava | Estado |
 |---|---|---|---|
 | **M0** | R$ 0 | CI pública com k3d de 3 nós + `verify.sh`; VM Oracle Always Free; demo pública | em andamento |
-| **M1 — Nó 01** | R$ 1.500 | 1 mini PC i5 6ª/7ª gen, 16 GB, SSD 240 GB | **aberto** |
-| **M2 — Cluster `rf=3`** | R$ 4.800 | 3 nós + switch + proteção elétrica | aberto |
-| **M3 — Operação e 3-2-1** | R$ 1.200 + caixa | 2 HDs externos 1 TB + reserva de energia | aberto |
+| **M1 — Nó 01** | R$ 1.650 | 1 mini PC i5 6ª/7ª gen 8 GB + pente 8 GB SO-DIMM (16 GB), SSD 240 GB | **aberto** |
+| **M2 — Cluster `rf=3`** | R$ 5.200 | 3 nós + switch Gigabit + cabos + proteção elétrica | aberto |
+| **M3 — Operação e 3-2-1** | R$ 1.750 | 2 HDs externos 1 TB + reserva de 12 meses de energia | aberto |
 
 Regras: **meta fechada** (não se compra meia máquina), **livro-caixa
 público**, **três cotações** em toda compra, **nenhuma fonte > 25%** do
@@ -107,13 +112,14 @@ orçamento anual, **zero dinheiro em código fechado**.
 |---|---|---|---|---|---|---|
 | 2026-12-28 | abertura | 0,00 | — | — | 0,00 | 0,00 |
 
-> **Previsão de gastos do M1 (cotação 2026-12-28, Mercado Livre):** mini PC
+> **Previsão de gastos do M1 (cotação 2026-12-28, Mercado Livre — detalhes em
+> [`docs/hardware-desejavel.md`](../docs/hardware-desejavel.md)):** mini PC
 > HP EliteDesk 800 G2 Mini i5-6500, 8 GB DDR4, SSD 240 GB — **R$ 1.285**;
-> pente de 8 GB DDR4 — **~R$ 145**; total **~R$ 1.430**. A sobra (~R$ 70) vai
-> para o caixa `operação`.
-> Alternativas cotadas: Dell OptiPlex 3050 SFF i5-7500 8 GB/SSD 240 GB —
-> R$ 1.499–1.633; Lenovo ThinkCentre M900 Tiny 16 GB/SSD 240 GB —
-> R$ 1.599–2.133; HP EliteDesk 800 G4 Mini i5-8500T 16 GB/NVMe 256 GB — R$ 2.279.
+> pente de 8 GB DDR4-2666 **SO-DIMM** (Kingston Fury Impact) — **R$ 312,11**;
+> subtotal **R$ 1.597,11** + folga de frete/variação ~R$ 53 → meta **R$ 1.650**.
+> Alternativas já com 16 GB: Dell OptiPlex 3040 Micro — R$ 1.901; Lenovo
+> ThinkCentre M900 Tiny — R$ 2.133; HP EliteDesk 800 G4 Mini i5-8500T
+> 16 GB/NVMe — R$ 2.279.
 
 ---
 

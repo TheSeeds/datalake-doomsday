@@ -136,7 +136,9 @@ busca semântica sobre GPU, mais módulos (`extract`, `maps`), 3+ nós para `rf=
 
 - `docs/` — arquitetura, decisões, guardrails, escopo
 - `seja-um-apoiador/` — como apoiar, metas e livro-caixa público
-  ([`docs/financiamento.md`](docs/financiamento.md) define a visão e as regras)
+  ([`docs/financiamento.md`](docs/financiamento.md) define a visão e as regras;
+  [`docs/hardware-desejavel.md`](docs/hardware-desejavel.md) traz modelos, preços
+  e links de compra no Mercado Livre)
 - `src/`, `infra/`, `sandbox/`, `examples/` — registros históricos do laboratório
   original (3 VMs), substituídos pela arquitetura v2
 - `.github/workflows/` — validações automáticas

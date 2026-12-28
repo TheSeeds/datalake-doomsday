@@ -41,6 +41,7 @@ diário e perder a função.
 | [019](#adr-019) | Bucket "internet": snapshot de web como Markdown + imagens comprimidas | aceita |
 | [020](adr-020-lake-repositorio-brutos-conversao-sob-demanda.md) | Lake como repositório de arquivos brutos com camada de conversão sob demanda | aceita |
 | [021](adr-021-financiamento-aberto-e-transparencia.md) | Financiamento aberto e transparência | aceita |
+| [022](adr-022-hardware-financiado-compravel-maquina-local-e-base.md) | Hardware financiado é comprável; a máquina local é base de referência | aceita |
 
 ---
 

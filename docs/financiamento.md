@@ -55,26 +55,32 @@ Três compromissos que saem daí:
 A meta de hardware da arquitetura v2 é **16–32 GB de RAM e ~500 GB de disco
 por nó**, com `micro` = 16 GB; o mínimo citado para laboratório é 8 GB
 ([`arquitetura-v2.md` §9](arquitetura-v2.md), [`instalacao-notebook-hp.md`](instalacao-notebook-hp.md)).
-O hardware abaixo foi cotado no Mercado Livre em **2026-12-28** (preços mudam;
-a cotação oficial fica em [`../seja-um-apoiador/README.md`](../seja-um-apoiador/README.md)).
+
+**O hardware financiado é comprável, não a máquina local.** O host de
+desenvolvimento e o notebook de teste são base de referência (M0) e podem não
+estar disponíveis quando o financiamento terminar — o lake precisa rodar no
+hardware comprado (ADR-022). Catálogo fechado de modelos, preços, links e
+checklist de compra: [`hardware-desejavel.md`](hardware-desejavel.md).
 
 | Horizonte | Necessidade | Valor de referência (dez/2026) | Para que serve |
 |---|---|---|---|
-| **1. Nó de homologação** | 1 mini PC **i5 6ª/7ª gen, 16 GB, SSD ≥ 240 GB, Gigabit** (ex.: HP EliteDesk 800 G2 Mini i5-6500 por R$ 1.285 + pente de 8 GB DDR4 ~R$ 145) | **≈ R$ 1.500** | Primeiro nó físico da homologação; mede consumo real, `install.sh`/`verify.sh`, backup e restore |
-| **2. Cluster `rf=3`** | 3 × mini PC como acima + switch Gigabit + cabos + proteção elétrica (filtro de linha/SUP) | **≈ R$ 4.300 + R$ 200 + R$ 300–500** | Primeira prova física de `rf=3`, drenagem de nó e rebalanceamento do Garage |
+| **1. Nó de homologação** | 1 mini PC **i5 6ª/7ª gen, 16 GB DDR4, SSD ≥ 240 GB, Gigabit** (ex.: HP EliteDesk 800 G2 Mini i5-6500 8 GB/SSD 240 GB + pente 8 GB SO-DIMM) | **≈ R$ 1.650** (R$ 1.285 + R$ 312) | Primeiro nó físico da homologação; mede consumo real, `install.sh`/`verify.sh`, backup e restore |
+| **2. Cluster `rf=3`** | 3 × mini PC como acima + switch Gigabit + cabos + proteção elétrica | **≈ R$ 5.200** | Primeira prova física de `rf=3`, drenagem de nó e rebalanceamento do Garage |
 | **3. Operação** | Energia de 1–3 nós 24/7 (15–25 W cada, a ~R$ 0,90/kWh) | **≈ R$ 20–25/mês por nó**; ~R$ 60–75/mês no cluster | Manter o laboratório vivo |
-| **4. Backup 3-2-1** | 2 × HD externo USB (≥ 1 TB) | **≈ R$ 400–600 cada** | Cópia externa do `raw/` e do catálogo — sem ela o lake não é "doomsday" |
+| **4. Backup 3-2-1** | 2 × HD externo USB (≥ 1 TB) | **≈ R$ 626 cada** | Cópia externa do `raw/` e do catálogo — sem ela o lake não é "doomsday" |
 | **5. Tempo** | Homologação, manutenção e documentação | definido **só depois** do hardware | Bolsa ou contrato futuro; não é gasto fundacional |
 
 **Máquinas que evitamos** (e por quê):
 
 - **Desktop de 2ª/3ª geração** (ex.: ThinkCentre M91p a R$ 349; OptiPlex 7010 SFF i5-3470 a R$ 690–729): baratos, mas só chegam a 16 GB com DDR3 antiga, consomem 2–3× mais energia e não têm AVX2. Só valem como laboratório descartável — a diferença de luz paga um mini PC mais novo em poucos anos.
 - **PC "novo" de marca desconhecida sem NF/fonte crível**: risco de procedência e de operação 24/7.
+- **ThinkCentre SFF de 1ª geração a R$ 402**: sucata moderna; não serve para nó de cluster.
 
-Critérios mínimos para equipamento (doado ou comprado): x86_64, **16 GB de RAM
-ou 1 slot livre para chegar lá**, SSD ≥ 120 GB, **Ethernet Gigabit**, fonte
+Critérios mínimos para equipamento (doado ou comprado): x86_64, **Core i5 de 6ª
+geração ou superior**, **16 GB de RAM ou 1 slot livre para chegar lá**, SSD ≥ 240 GB, **Ethernet Gigabit**, fonte
 incluída, suporte ao Ubuntu Server 24.04 (Tier 1). Não recebemos equipamento
 sem fonte, com defeito conhecido ou sem possibilidade de teste.
+Checklist completo de compra em [`hardware-desejavel.md`](hardware-desejavel.md).
 
 ## 5. Fontes de receita (em ordem de prioridade)
 
@@ -100,11 +106,15 @@ sem fonte, com defeito conhecido ou sem possibilidade de teste.
 
 | Marco | Meta (R$) | O que destrava | Estado (2026-12-28) |
 |---|---|---|---|
-| **M0 — R$ 0** | 0 | CI pública com k3d de 3 nós + `verify.sh`; VM Oracle Always Free; KVM no host de desenvolvimento; demo via túnel | iniciado (a fazer) |
-| **M1 — Nó 01** | **1.500** | 1 mini PC i5 6ª/7ª gen, 16 GB, SSD 240 GB, Gigabit — primeiro nó físico; medição de consumo real | aberto |
-| **M2 — Cluster de homologação** | **4.800** | 3 nós iguais + switch/cabos + proteção elétrica; primeira prova física de `rf=3` e restore drill | aberto |
-| **M3 — Operação e 3-2-1** | **1.200 + caixa** | 2 HDs externos de 1 TB + reserva de 12 meses de energia | aberto |
+| **M0 — R$ 0** | 0 | CI pública com k3d de 3 nós + `verify.sh`; VM Oracle Always Free; KVM no host de desenvolvimento (base de referência, não hardware-alvo); demo via túnel | iniciado (a fazer) |
+| **M1 — Nó 01** | **1.650** | 1 mini PC i5 6ª/7ª gen 8 GB + pente 8 GB SO-DIMM = 16 GB, SSD 240 GB, Gigabit — primeiro nó físico; medição de consumo real | aberto |
+| **M2 — Cluster de homologação** | **5.200** | 3 nós iguais + switch Gigabit + cabos + proteção elétrica; primeira prova física de `rf=3` e restore drill | aberto |
+| **M3 — Operação e 3-2-1** | **1.750** | 2 HDs externos de 1 TB + reserva de 12 meses de energia | aberto |
 
+> **Por que o M1 é R$ 1.650 e não R$ 1.500** — é preço real de Mercado Livre em
+> 2026-12-28: mini PC R$ 1.285 + pente de 8 GB **SO-DIMM** R$ 312 (não R$ 145).
+> Valores fechados e links em [`hardware-desejavel.md`](hardware-desejavel.md).
+>
 > **M0 não custa nada e é o melhor argumento.** Edital, doador e empresa
 > reagem a evidência executada: `verify.sh` verde em CI pública, consumo medido
 > em Watts, e uma demo pública. Sem M0, o resto é pedido.
@@ -206,6 +216,8 @@ O ONNI é **consumidor** do datalake-doomsday, não o contrário:
 | D6 | Apoio em espécie entra no balanço | P4 |
 | D7 | Doação de equipamento de 6ª/7ª geração é o caminho mais barato para chegar a 3 nós | §4, §5 |
 | D8 | ONNI é consumidor; contribui de volta o genérico | §9 |
+| D9 | Hardware financiado é comprável e padronizado; a máquina local é base de referência, não hardware-alvo | ADR-022, [`hardware-desejavel.md`](hardware-desejavel.md) |
+| D10 | Metas refletem a cotação real do ML: M1 R$ 1.650, M2 R$ 5.200, M3 R$ 1.750 | [`hardware-desejavel.md`](hardware-desejavel.md) |
 
 **Abertas (precisam de decisão):**
 
