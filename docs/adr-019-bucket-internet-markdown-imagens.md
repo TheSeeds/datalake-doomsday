@@ -32,10 +32,40 @@ conteúdo como quisermos — não precisamos guardar layout. Guardar layout pron
 4. **Renderização por LLM:** o lake guarda o dado mínimo; a apresentação
    (layout, formatação, resumo) fica a cargo da LLM (ADR-014/015) sob demanda.
 
-## Alternativas rejeitadas
+## Emenda (2026-12-29) — HTML cru entra no `raw/`; Markdown vira derivado
 
-- **Guardar HTML/CSS/JS cru.** Pesado, frágil, preserva layout que ninguém vai
-  renderizar igual; uma LLM reconstrói a apresentação do texto melhor e sob demanda.
+**Motivação:** a crítica externa (2026-12-29) achou uma contradição real: o
+`raw/` imutável, que nunca guarda dado interpretado, estava guardando
+**Markdown — que É uma interpretação da página** (escolha de extrator, de
+formato, do dia). Se a página sai do ar, não temos o original, temos a nossa
+leitura dela de 2026. Isso fere o princípio da Onda 1: **dado bruto nunca é
+editado; derivado se refaz**.
+
+**Decisão corrigida:**
+
+1. **`raw/` guarda o original:** **HTML cru da resposta HTTP** (o corpo que o
+   servidor devolveu, sem extrair nada) + **metadados da captura** (URL, data,
+   status, headers essenciais). É o que é insubstituível. Também se aplica a
+   dumps XML/ZIM: o arquivo que veio da rede é o que entra no `raw/`.
+2. **`derived/` guarda a interpretação:** o **Markdown** (e WebP de imagens)
+   passa a ser derivado — regenerável do HTML a qualquer momento, com
+   extrator diferente, nova heurística, ou a LLM que vier.
+3. **Custo:** HTML é ~3-5× o Markdown (aceitável: 2 artigos = 9 KB de MD vs
+   ~120 KB de HTML). O `raw/` cresce, mas o `derived/` continua regenerável.
+4. **Catálogo:** continua 1 objeto (o HTML) no `raw/`; o Markdown derivado
+   aponta pro sha256 do original via `metadados.derivado_de`.
+
+**Prova do porquê:** sem o HTML, uma mudança de extrator daqui a 5 anos não
+pode ser validada contra o original — a "interpretação de 2026" virou o único
+dado, e a promessa do `raw/` imutável quebra exatamente na porta onde o
+conteúdo muda mais rápido.
+
+## Alternativas rejeitadas (revisadas)
+
+- **Guardar HTML/CSS/JS cru.** ~~Rejeitado~~ → **ACEITO nesta emenda** como
+  fonte primária no `raw/` (acima). Rejeitada continua sendo a alternativa de
+  guardar APENAS HTML e nunca derivar Markdown — o texto limpo é o que serve
+  o chat e a LLM.
 - **Guardar PDFs/screenshots das páginas.** Ocupam muito, não são texto
   pesquisável nem LLM-friendly, e perdem o dado semântico extraível.
 - **Só metadados, sem conteúdo.** Inutilizável offline (missão do lake é
