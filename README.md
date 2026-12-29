@@ -115,7 +115,9 @@ concluídas. O lake está **instalável por dois caminhos** no mesmo `install.sh
 - **Online**: mesmo `install.sh`, sem a etapa do bundle.
 - Migração do catálogo roda no próprio install (P1 da Onda 7 corrigido).
 - Ambiente na **v1.1.0** (2026-12-28): restore drill provado, bundle 8,5 G,
-  `raw/` em disco externo e acervo real de **32.998 objetos (11,4 GB, 8 origens)**.
+  `raw/` em disco externo e acervo real de **33.000 objetos (11,4 GB, 9 origens)**;
+  o painel é público em **[`lake.iamcflb.cc`](https://lake.iamcflb.cc/)**
+  (basic-auth no Ingress — infra do `iamcflb`).
 
 Detalhes e comandos: [ambiente (README)](https://github.com/TheSeeds/datalake-doomsday-env),
 [release](https://github.com/TheSeeds/datalake-doomsday-env/blob/main/docs/release.md).
@@ -126,8 +128,8 @@ O que isso significa concretamente hoje:
   idempotente por `sha256`;
 - o `raw/` é imutável; `derived/` é regenerável; `backup/` tem retenção definida;
 - backup **provado** (restore drill compara contagem + md5 — não só "o job rodou");
-- você **conversa com seus dados** via MCP e no painel da API, com SQL read-only
-  e quatro camadas de defesa contra escrita;
+- você **conversa com seus dados** via MCP e no painel da API (público em
+  `lake.iamcflb.cc`), com SQL read-only e quatro camadas de defesa contra escrita;
 - a **web entra como Markdown** pela porta `internet/` (ADR-019), com o artigo
   convertido antes da ingestão — HTML cru não é preservado;
 - decisões recentes: **ADR-020** (lake aceita qualquer arquivo, conversão sob
