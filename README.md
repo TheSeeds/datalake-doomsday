@@ -112,8 +112,10 @@ concluídas. O lake está **instalável por dois caminhos** no mesmo `install.sh
 
 - **Offline homologado**: `install.sh && verify.sh` verdes (12/12) numa VM Ubuntu
   24.04 sem rede (2026-11-25).
-- **Online**: mesmo fluxo, sem a etapa do bundle (primeira homologação em andamento).
-- Migração do catálogo agora roda no próprio install (P1 da Onda 7 corrigido).
+- **Online**: mesmo `install.sh`, sem a etapa do bundle.
+- Migração do catálogo roda no próprio install (P1 da Onda 7 corrigido).
+- Ambiente na **v1.1.0** (2026-12-28): restore drill provado, bundle 8,5 G,
+  `raw/` em disco externo e acervo real de **32.998 objetos (11,4 GB, 8 origens)**.
 
 Detalhes e comandos: [ambiente (README)](https://github.com/TheSeeds/datalake-doomsday-env),
 [release](https://github.com/TheSeeds/datalake-doomsday-env/blob/main/docs/release.md).
@@ -124,8 +126,15 @@ O que isso significa concretamente hoje:
   idempotente por `sha256`;
 - o `raw/` é imutável; `derived/` é regenerável; `backup/` tem retenção definida;
 - backup **provado** (restore drill compara contagem + md5 — não só "o job rodou");
-- você **conversa com seus dados** via MCP, com SQL read-only e quatro camadas de
-  defesa contra escrita.
+- você **conversa com seus dados** via MCP e no painel da API, com SQL read-only
+  e quatro camadas de defesa contra escrita;
+- a **web entra como Markdown** pela porta `internet/` (ADR-019), com o artigo
+  convertido antes da ingestão — HTML cru não é preservado;
+- decisões recentes: **ADR-020** (lake aceita qualquer arquivo, conversão sob
+  demanda), **ADR-021** (financiamento aberto), **ADR-022** (hardware financiado
+  é comprável; a máquina local é base de referência) e **ADR-018** (discos USB —
+  adiado até a máquina física do lake existir; os padrões de filesystem e
+  montagem já valem para o disco em produção).
 
 O **futuro** (fora do v1, sem promessa de data) está registrado nos ADRs e no plano:
 busca semântica sobre GPU, mais módulos (`extract`, `maps`), 3+ nós para `rf=3`.
