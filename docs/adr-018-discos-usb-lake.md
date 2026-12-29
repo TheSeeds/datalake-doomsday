@@ -1,6 +1,17 @@
 # ADR-018 — Disco externo USB como nó de armazenamento: padrões e caso de uso real
 
-**Status:** proposta (não aprovada)
+**Status:** proposta (não aprovada) — **adiada por decisão explícita em 2026-12-29**
+
+> **Emenda de status (2026-12-29):** decisão do maintainer: **adiar a aprovação
+> até que exista a máquina física do lake**. Racional: os *padrões* deste ADR
+> (XFS, label + UUID + `nofail`, USB-A direta, gate `smartctl`, organização por
+> tipo) já estão cumpridos no disco real em uso (`doomsday-0` montado em
+> `/srv/lake/raw`); o que *pendia* era a premissa de topologia (lake em VM/máquina
+> própria com USB passthrough) — e essa mudança só faz sentido quando o hardware
+> alvo existir. Enquanto lá: o lake segue no `zoio` (dev-env), `rf=1`, com este
+> ADR como desenho-alvo. Aprovar sem o hardware seria aprovar uma topologia não
+> exercitada. Reavaliar na chegada da máquina física — aí o ADR vira especificação
+> de instalação, não mais proposta.
 
 **Data:** 2026-11-28
 
